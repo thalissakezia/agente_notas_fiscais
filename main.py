@@ -1,11 +1,23 @@
-from agente.agente_csv import AgenteNotasFiscais
-import streamlit as st
-import pandas as pd
-from langchain_community.chat_models import ChatOpenAI
-from langchain_experimental.agents import create_pandas_dataframe_agent
 import os
+
+import pandas as pd
+import streamlit as st
 from dotenv import load_dotenv
+from langchain_experimental.agents import create_pandas_dataframe_agent
+from langchain_groq import ChatGroq
+
 load_dotenv()
+
+
+def chave_groq():
+    chave = os.getenv("GROQ_API_KEY")
+    if chave:
+        return chave
+    try:
+        return st.secrets.get("GROQ_API_KEY")
+    except Exception:
+        return None
+
 
 st.title("Agente Inteligente para CSV")
 
@@ -23,11 +35,12 @@ if uploaded_files:
         contexto = "\n".join(colunas)
         pergunta_com_contexto = contexto + "\n\n" + pergunta
 
-        llm = ChatOpenAI(
-            openai_api_key=os.getenv("GROQ_API_KEY"),
-            openai_api_base="https://api.groq.com/openai/v1",
-            model_name="meta-llama/llama-4-scout-17b-16e-instruct"
-        )
+        chave = chave_groq()
+        if not chave:
+            st.error("Configure a variável GROQ_API_KEY (no arquivo .env ou nos secrets do Streamlit).")
+            st.stop()
+
+        llm = ChatGroq(model="openai/gpt-oss-120b", api_key=chave, temperature=0)
         agent = create_pandas_dataframe_agent(
             llm,
             dataframes,
@@ -48,7 +61,8 @@ if uploaded_files:
                 return f"Não foi possível responder à sua pergunta. Motivo técnico: {e}"
 
         try:
-            resposta = agent.run(pergunta_com_contexto)
+            with st.spinner("Analisando os dados..."):
+                resposta = agent.invoke({"input": pergunta_com_contexto})["output"]
             if not resposta or resposta.strip() == "":
                 st.warning("Não foi possível encontrar uma resposta para sua pergunta com os dados fornecidos. Verifique se a informação está presente na planilha.")
             else:

@@ -1,8 +1,6 @@
 streamlit
-langchain
-langchain-community
-openai
 pandas
-groq
+python-dotenv
+langchain-groq
 langchain-experimental
 tabulate

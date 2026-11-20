@@ -1,8 +1,8 @@
 # Agente de Notas Fiscais
 
-Este robô responde perguntas sobre notas fiscais usando Python + LangChain.
+Agente que responde perguntas em linguagem natural sobre arquivos CSV de notas fiscais, usando Python, LangChain e Groq.
 
-[➡️ Acesse o app online](https://agentedecsv.streamlit.app)
+App online: https://agentedecsv.streamlit.app
 
 ## Sobre o projeto
 
@@ -29,7 +29,8 @@ O agente carrega os arquivos CSV, interpreta a pergunta do usuário e retorna a 
 
 - [Streamlit](https://streamlit.io/)
 - [LangChain](https://python.langchain.com/)
-- [Groq API](https://groq.com/)
+- [Groq API](https://groq.com/) (modelo openai/gpt-oss-120b)
+- Pandas
 
 ## Sobre os dados
 
@@ -43,3 +44,24 @@ Ambos em formato CSV, conforme especificação do curso.
 
 **Projeto desenvolvido para a atividade do curso Agentes Autônomos com Redes Generativas – I2A2 Academy.**
 
+## Como rodar localmente
+
+```bash
+git clone https://github.com/thalissakezia/agente_notas_fiscais.git
+cd agente_notas_fiscais
+pip install -r requirements.txt
+```
+
+Crie um arquivo `.env` com a sua chave da Groq:
+
+```
+GROQ_API_KEY=sua_chave_da_groq
+```
+
+Depois rode:
+
+```bash
+streamlit run main.py
+```
+
+No Streamlit Cloud, coloque a chave em Settings > Secrets.
