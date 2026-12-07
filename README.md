@@ -1,8 +1,12 @@
 # Agente de notas fiscais
 
+![Pergunte à planilha de notas fiscais](exemplos/capa.png)
+
 Faça perguntas em português sobre planilhas de notas fiscais e receba a resposta calculada: *"Qual fornecedor recebeu o maior valor?"*, *"Qual item teve maior quantidade entregue?"*.
 
-**[Usar o app](https://agentedecsv.streamlit.app)** · projeto do curso Agentes Autônomos com Redes Generativas (I2A2 Academy)
+**[▶ Usar o app](https://agentedecsv.streamlit.app)** · projeto do curso Agentes Autônomos com Redes Generativas (I2A2 Academy)
+
+Sem planilha à mão? Clique em **Testar com notas de exemplo** (100 notas fictícias) e escolha uma das perguntas sugeridas. Hospedagem gratuita: se o app estiver parado, clique em "Yes, get this app back up!" e espere cerca de 30 segundos.
 
 ## Problema
 
@@ -27,7 +31,7 @@ Quem trabalha com backoffice financeiro recebe planilhas de notas com centenas d
 - `202401_NFs_Cabecalho.csv`: cabeçalho de 100 notas fiscais de janeiro de 2024.
 - `202401_NFs_Itens.csv`: itens dessas notas.
 
-Os arquivos são fornecidos pelo curso e não ficam no repositório.
+Os arquivos são fornecidos pelo curso e não ficam no repositório. Para testar, a pasta `exemplos/` tem duas planilhas no mesmo formato com 100 notas fictícias (empresas e chaves inventadas).
 
 ## Tecnologias
 

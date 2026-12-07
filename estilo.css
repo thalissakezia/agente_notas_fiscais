@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
+:root { --verde: #0B6E4F; --verde-claro: #DCEFE6; --tinta: #1F2A24; --cinza: #66716B; --linha: #E2DFD2; --papel: #FFFFFF; }
+.stApp { background: #FBFAF5; }
+.block-container { max-width: 760px; padding-top: 2.5rem; }
+h1, h2, h3 { font-family: "Libre Franklin", sans-serif !important; }
+.cabeca { display: grid; grid-template-columns: 92px 1fr; gap: 22px; align-items: start; padding: 26px 26px 22px; background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; margin-bottom: 22px; position: relative;
+  background-image: repeating-linear-gradient(transparent 0 31px, #F2F0E8 31px 32px); }
+.cabeca::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 14px; background: radial-gradient(circle at 7px 7px, #FBFAF5 6px, transparent 6.5px) 0 0 / 14px 14px repeat-x; }
+.carimbo { width: 88px; height: 88px; border: 3px solid var(--verde); border-radius: 50%; display: grid; place-content: center; text-align: center; color: var(--verde); font: 800 20px/1 "Libre Franklin", sans-serif; transform: rotate(-12deg); opacity: .9; }
+.carimbo span { font: 600 10px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.cabeca h1 { font: 800 clamp(26px, 4.2vw, 38px)/1.08 "Libre Franklin", sans-serif !important; color: var(--tinta); margin: 0 0 10px; padding: 0; letter-spacing: -.015em; }
+.cabeca p { color: var(--cinza); margin: 0; font-size: 1.02rem; }
+@media (max-width: 560px) { .cabeca { grid-template-columns: 1fr; } .carimbo { width: 70px; height: 70px; font-size: 16px; } }
+.passos { display: grid; gap: 8px; margin-top: 14px; }
+.passos span { font-size: 15px; color: var(--cinza); padding: 10px 14px; border: 1px dashed var(--linha); border-radius: 6px; background: var(--papel); }
+.passos b { font-family: "JetBrains Mono", monospace; color: var(--verde); margin-right: 8px; }
+.arquivos { font: 400 12.5px "JetBrains Mono", monospace; color: var(--cinza); margin: 6px 0 10px; }
+[data-testid="stMetric"] { background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; padding: 12px 14px; }
+[data-testid="stMetricValue"] { font-family: "JetBrains Mono", monospace; font-size: 1.5rem; }
+[data-testid="stMetricLabel"] p { text-transform: uppercase; font-size: 12px; letter-spacing: .06em; color: var(--cinza); }
+.destaque { background: var(--verde-claro); border-left: 3px solid var(--verde); padding: 10px 14px; border-radius: 4px; font-size: 15px; }
+.rotulo { font: 600 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--cinza); margin: 18px 0 6px; }
+.stButton > button { border-radius: 6px; text-align: left; justify-content: flex-start; }
+.rodape { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--linha); color: var(--cinza); font-size: 13px; }
+.rodape a { color: var(--tinta); }
