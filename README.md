@@ -1,50 +1,39 @@
-# Agente de Notas Fiscais
+# Agente de notas fiscais
 
-Agente que responde perguntas em linguagem natural sobre arquivos CSV de notas fiscais, usando Python, LangChain e Groq. A IA recebe só um resumo calculado das planilhas (`analise_segura.py`) e não executa código no servidor.
+Faça perguntas em português sobre planilhas de notas fiscais e receba a resposta calculada: *"Qual fornecedor recebeu o maior valor?"*, *"Qual item teve maior quantidade entregue?"*.
 
-App online: https://agentedecsv.streamlit.app
+**[Usar o app](https://agentedecsv.streamlit.app)** · projeto do curso Agentes Autônomos com Redes Generativas (I2A2 Academy)
 
-## Sobre o projeto
+## Problema
 
-Este projeto foi desenvolvido como parte da atividade do curso **Agentes Autônomos com Redes Generativas** (I2A2 Academy).
+Quem trabalha com backoffice financeiro recebe planilhas de notas com centenas de linhas e precisa responder perguntas rápidas sobre elas. Montar uma tabela dinâmica para cada pergunta toma tempo.
 
-O objetivo é criar um agente capaz de responder perguntas sobre arquivos CSV de notas fiscais fornecidos pelo curso, utilizando frameworks de IA generativa.
+## O que faz
 
-## Objetivo da atividade
+1. Recebe um ou mais arquivos CSV (por exemplo, cabeçalho e itens das notas).
+2. Lê a pergunta em linguagem natural.
+3. Responde com base nos totais e agrupamentos dos dados e avisa quando a resposta não está na planilha.
 
-Permitir que o usuário faça perguntas como:
-- Qual é o fornecedor que teve maior montante recebido?
-- Qual item teve maior volume entregue (em quantidade)?
-- Entre outras consultas sobre os dados das notas fiscais.
+## O que este projeto mostra
 
-O agente carrega os arquivos CSV, interpreta a pergunta do usuário e retorna a resposta, realizando cálculos e buscas conforme necessário. Se não for possível responder, o agente explica o motivo de forma clara.
+- **Leitura e consolidação de bases** com pandas, a partir de arquivos separados.
+- **Perguntas de negócio sobre dados financeiros**: totais por fornecedor, itens e valores.
+- **Respostas confiáveis**: a resposta vem de cálculos sobre os dados, e o app diz quando não encontra a informação, em vez de inventar.
+- **Segurança**: a IA recebe só um resumo calculado das planilhas (`analise_segura.py`) e não executa código no servidor.
+- **Publicação de uma ferramenta** que qualquer pessoa usa pelo navegador (Streamlit Cloud).
 
-## Como usar
+## Dados do curso
 
-1. Faça upload do(s) arquivo(s) CSV fornecidos pelo curso.
-2. Digite sua pergunta sobre os dados.
-3. O agente irá analisar a planilha e responder, se possível.
+- `202401_NFs_Cabecalho.csv`: cabeçalho de 100 notas fiscais de janeiro de 2024.
+- `202401_NFs_Itens.csv`: itens dessas notas.
 
-## Tecnologias utilizadas
+Os arquivos são fornecidos pelo curso e não ficam no repositório.
 
-- [Streamlit](https://streamlit.io/)
-- [LangChain](https://python.langchain.com/)
-- [Groq API](https://groq.com/) (modelo openai/gpt-oss-120b)
-- Pandas
+## Tecnologias
 
-## Sobre os dados
+Python · pandas · Streamlit · LangChain · Groq (modelo openai/gpt-oss-120b)
 
-Os arquivos utilizados são:
-- `202401_NFs_Cabecalho.csv`: Cabeçalho de 100 notas fiscais de janeiro/2024.
-- `202401_NFs_Itens.csv`: Itens correspondentes dessas notas.
-
-Ambos em formato CSV, conforme especificação do curso.
-
----
-
-**Projeto desenvolvido para a atividade do curso Agentes Autônomos com Redes Generativas – I2A2 Academy.**
-
-## Como rodar localmente
+## Rodar no computador
 
 ```bash
 git clone https://github.com/thalissakezia/agente_notas_fiscais.git
