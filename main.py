@@ -3,8 +3,15 @@ import os
 import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
-from langchain_experimental.agents import create_pandas_dataframe_agent
 from langchain_groq import ChatGroq
+
+from analise_segura import (
+    LIMITE_PERGUNTA,
+    LIMITE_PERGUNTAS_POR_SESSAO,
+    perguntar,
+    resumir_dataframe,
+    validar_pergunta,
+)
 
 load_dotenv()
 
@@ -25,15 +32,18 @@ uploaded_files = st.file_uploader("Envie um ou mais arquivos CSV", type="csv", a
 
 if uploaded_files:
     dataframes = [pd.read_csv(f) for f in uploaded_files]
-    pergunta = st.text_input("Digite sua pergunta sobre os dados:")
+    st.caption("A IA recebe só um resumo calculado das planilhas (totais, médias, categorias) e não executa código no servidor.")
+    feitas = st.session_state.get("perguntas_feitas", 0)
+    if feitas >= LIMITE_PERGUNTAS_POR_SESSAO:
+        st.warning("Limite de perguntas desta sessão atingido. Recarregue a página para continuar.")
+        st.stop()
+    pergunta = st.text_input("Digite sua pergunta sobre os dados:", max_chars=LIMITE_PERGUNTA)
 
     if pergunta:
-        # Adiciona contexto das colunas à pergunta (mas NÃO mostra na interface)
-        colunas = []
-        for i, df in enumerate(dataframes):
-            colunas.append(f"Colunas do arquivo {i+1}: {', '.join(df.columns)}")
-        contexto = "\n".join(colunas)
-        pergunta_com_contexto = contexto + "\n\n" + pergunta
+        erro = validar_pergunta(pergunta)
+        if erro:
+            st.warning(erro)
+            st.stop()
 
         chave = chave_groq()
         if not chave:
@@ -41,13 +51,7 @@ if uploaded_files:
             st.stop()
 
         llm = ChatGroq(model="openai/gpt-oss-120b", api_key=chave, temperature=0)
-        agent = create_pandas_dataframe_agent(
-            llm,
-            dataframes,
-            verbose=False,
-            allow_dangerous_code=True,
-            max_iterations=50
-        )
+        resumos = [resumir_dataframe(df, f"arquivo {i + 1} ({f.name})") for i, (df, f) in enumerate(zip(dataframes, uploaded_files))]
 
         def mensagem_erro_amigavel(e):
             erro = str(e).lower()
@@ -62,7 +66,8 @@ if uploaded_files:
 
         try:
             with st.spinner("Analisando os dados..."):
-                resposta = agent.invoke({"input": pergunta_com_contexto})["output"]
+                resposta = perguntar(llm, pergunta, resumos)
+            st.session_state["perguntas_feitas"] = feitas + 1
             if not resposta or resposta.strip() == "":
                 st.warning("Não foi possível encontrar uma resposta para sua pergunta com os dados fornecidos. Verifique se a informação está presente na planilha.")
             else:

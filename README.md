@@ -1,6 +1,6 @@
 # Agente de Notas Fiscais
 
-Agente que responde perguntas em linguagem natural sobre arquivos CSV de notas fiscais, usando Python, LangChain e Groq.
+Agente que responde perguntas em linguagem natural sobre arquivos CSV de notas fiscais, usando Python, LangChain e Groq. A IA recebe só um resumo calculado das planilhas (`analise_segura.py`) e não executa código no servidor.
 
 App online: https://agentedecsv.streamlit.app
 
