@@ -19,7 +19,7 @@ load_dotenv()
 PASTA = Path(__file__).parent
 EXEMPLOS = [PASTA / "exemplos" / "notas_cabecalho_exemplo.csv", PASTA / "exemplos" / "notas_itens_exemplo.csv"]
 SUGESTOES = [
-    "Qual fornecedor recebeu o maior valor?",
+    "Qual fornecedor (emitente) somou o maior valor em notas?",
     "Qual item teve a maior quantidade?",
     "Qual o valor total das notas?",
     "Quantas notas cada destinatário recebeu?",
